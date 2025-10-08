@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KavachAI: Your AI-Powered Safety Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght(600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Darker background for a tech feel */
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: stretch; /* Stretch to fill height */
+            min-height: 100vh;
+        }
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .container {
+            background-color: #161b22; /* App background */
+            border: 1px solid #30363d;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 1280px; /* Max width for desktop view */
+            width: 100%;
+            border-radius: 1.5rem;
+            display: flex; /* Flex container for sidebar + content */
+            overflow: hidden;
+            min-height: 95vh;
+        }
+        input[type="email"], input[type="password"] {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            color: #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            transition: border-color 0.2s;
+        }
+        input[type="email"]:focus, input[type="password"]:focus {
+            border-color: #58a6ff;
+            outline: none;
+        }
+        /* Switch styling */
+        .form-switch {
+            cursor: pointer;
+            border-radius: 9999px;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+        .form-switch:checked {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+            background-position: right center;
+        }
+        .form-switch:not(:checked) {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+            background-position: left center;
+        }
+        /* Mobile Menu Toggle */
+        #menuToggle {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            #sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                z-index: 40;
+                height: 100%;
+                top: 0;
+            }
+            #sidebar.open {
+                transform: translateX(0);
+            }
+            #menuToggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="p-0 sm:p-4">
+
+    <!-- Splash Screen (Auth) -->
+    <div id="splashScreen" class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-indigo-900 to-gray-900 text-white z-50 transition-opacity duration-500 ease-in-out opacity-100">
+        <div class="flex items-center space-x-4 mb-8">
+            <svg class="w-20 h-20 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <!-- KavachAI Logo SVG -->
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.21a4.807 4.807 0 00-6.418-.42l-2.582 2.583a4.807 4.807 0 00-.42 6.418l4.21 5.618a4.807 4.807 0 006.418.42l5.618-4.21a4.807 4.807 0 00.42-6.418L19.5 9.171a4.807 4.807 0 00-4.21-5.618z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M17 6H7"></path>
+            </svg>
+            <h1 class="text-6xl font-extrabold tracking-tight text-white drop-shadow-lg">KavachAI</h1>
+        </div>
+        <p class="text-2xl font-light mb-12 text-gray-300">Your AI-Powered Shield for Every Journey</p>
+
+        <div id="authScreen" class="bg-gray-800 p-10 rounded-2xl shadow-xl space-y-6 w-full max-w-md text-gray-200">
+            <h2 id="authTitle" class="text-3xl font-bold text-center text-blue-400">Login to KavachAI</h2>
+            
+            <form id="authForm" class="space-y-4">
+                <div>
+                    <label for="email" class="block text-sm font-medium mb-1">Email Address (Simulated)</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required value="tourist@example.com">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium mb-1">Password (Simulated)</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required value="123456">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition duration-200">
+                    <span id="authButtonText">Login</span>
+                </button>
+            </form>
+
+            <div class="relative flex items-center justify-center my-6">
+                <div class="absolute inset-0 flex items-center">
+                    <span class="w-full border-t border-gray-600"></span>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                    <span class="bg-gray-800 px-3 text-gray-400">OR</span>
+                </div>
+            </div>
+
+            <button class="w-full flex items-center justify-center space-x-3 bg-white text-gray-900 font-bold py-3 rounded-lg shadow-md hover:bg-gray-100 transition duration-200" onclick="simulateGoogleAuth(event)">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">...</svg>
+                <span>Verify with Google (Simulated)</span>
+            </button>
+
+            <p class="text-center text-sm text-gray-400">
+                <span id="toggleAuthText">Don't have an account? <a href="#" onclick="toggleAuthMode(event)" class="text-blue-500 hover:text-blue-400">Sign Up</a></span>
+            </p>
+            <p id="authStatusMessage" class="text-center text-sm text-yellow-400"></p>
+        </div>
+    </div>
+
+    <!-- Main Application Container (Hidden until authenticated) -->
+    <div id="mainApp" class="container mx-auto opacity-0 hidden transition-opacity duration-500 ease-in-out">
+        
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="w-64 bg-gray-900 p-6 space-y-6 flex flex-col justify-between transition-transform duration-300 md:relative md:translate-x-0">
+            <!-- Logo & Brand -->
+            <div class="flex items-center space-x-3 text-blue-400 border-b border-gray-700 pb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.21a4.807 4.807 0 00-6.418-.42l-2.582 2.583a4.807 4.807 0 00-.42 6.418l4.21 5.618a4.807 4.807 0 006.418.42l5.618-4.21a4.807 4.807 0 00.42-6.418L19.5 9.171a4.807 4.807 0 00-4.21-5.618z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M17 6H7"></path>
+                </svg>
+                <h2 class="text-2xl font-extrabold tracking-tight">KavachAI</h2>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="flex-grow space-y-2">
+                <a href="#" onclick="navigateTo('dashboard', event)" id="nav-dashboard" class="flex items-center space-x-3 p-3 rounded-xl transition-colors duration-200 bg-blue-600 text-white font-semibold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"></path></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" onclick="navigateTo('history', event)" id="nav-history" class="flex items-center space-x-3 p-3 rounded-xl transition-colors duration-200 hover:bg-gray-800 text-gray-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Travel History</span>
+                </a>
+                <a href="#" onclick="navigateTo('identity', event)" id="nav-identity" class="flex items-center space-x-3 p-3 rounded-xl transition-colors duration-200 hover:bg-gray-800 text-gray-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v8a2 2 0 002 2h5m4-10h-4m4 0h4m-4 0V9a2 2 0 012-2h2a2 2 0 012 2v2m-6 0v2m6-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v2m-6 0h4"></path></svg>
+                    <span>My Digital Identity</span>
+                </a>
+                <a href="#" onclick="navigateTo('settings', event)" id="nav-settings" class="flex items-center space-x-3 p-3 rounded-xl transition-colors duration-200 hover:bg-gray-800 text-gray-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <!-- User ID Display and Logout Button -->
+            <div>
+                <p class="text-xs text-gray-500 mb-2 break-all">User ID: <span id="currentUserId" class="text-gray-400 font-mono">...</span></p>
+                <button onclick="logout()" class="w-full flex items-center justify-center space-x-3 bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 rounded-lg transition duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+            <button id="closeMenuButton" onclick="toggleSidebar(false)" class="md:hidden absolute top-4 right-4 text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="flex-grow p-4 sm:p-8 space-y-8 overflow-y-auto">
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button id="menuToggle" onclick="toggleSidebar(true)" class="fixed top-4 left-4 bg-gray-800 text-white p-2 rounded-full shadow-lg z-30">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+
+
+            <!-- --- DASHBOARD PAGE --- -->
+            <div id="dashboardPage" class="app-page space-y-8">
+                <h1 class="text-3xl font-extrabold text-white border-b border-gray-700 pb-4">Real-time Safety Dashboard</h1>
+
+                <!-- Dashboard Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- User Status Card -->
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 shadow-lg transition-all duration-300 transform hover:scale-105" id="userStatusCard">
+                        <h3 class="text-xl font-bold mb-2 text-white">Status</h3>
+                        <div class="flex items-center space-x-2">
+                            <div id="statusIndicator" class="w-4 h-4 rounded-full bg-green-500 animate-pulse"></div>
+                            <span id="statusText" class="text-lg font-semibold text-green-400">Safe</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Location Card -->
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 shadow-lg">
+                        <h3 class="text-xl font-bold mb-2 text-white">Live Location</h3>
+                        <p class="text-gray-400 text-sm">Latitude: <span id="currentLat" class="font-semibold text-white">N/A</span></p>
+                        <p class="text-gray-400 text-sm">Longitude: <span id="currentLong" class="font-semibold text-white">N/A</span></p>
+                        <p class="text-blue-500 text-xs mt-2">Tracking Status: <span id="trackingStatus" class="font-bold text-green-500">Active</span></p>
+                    </div>
+
+                    <!-- Contextual Safety Card (NEW) -->
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 shadow-lg">
+                        <h3 class="text-xl font-bold mb-2 text-white">Contextual Safety</h3>
+                        <p class="text-gray-400 text-sm">Nearest Landmark:</p>
+                        <p id="nearestLandmark" class="font-semibold text-white truncate">Calculating...</p>
+                        <p class="text-gray-500 text-xs mt-2">Type: <span id="landmarkType">...</span></p>
+                    </div>
+
+                    <!-- Digital ID Card (Quick Access) -->
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 shadow-lg cursor-pointer hover:bg-gray-800 transition-colors" onclick="navigateTo('identity')">
+                        <h3 class="text-xl font-bold mb-2 text-white">Digital ID</h3>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span class="text-sm font-medium text-gray-400">Verification:</span>
+                            <span id="digitalIdStatus" class="px-2 py-1 text-xs font-bold rounded-full bg-blue-600 text-white">Verified</span>
+                        </div>
+                        <p class="text-gray-400 text-sm" id="dashboardUserName">Tourist Name</p>
+                        <p class="text-gray-500 text-xs">ID: <span id="digitalId">...</span></p>
+                        <p class="text-blue-500 text-xs mt-2">Tap to manage identity</p>
+                    </div>
+                </div>
+
+                <!-- Actions & AI Response -->
+                <div class="space-y-6">
+
+                    <!-- Actions -->
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="simulateGeoFence('at-risk')" class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">
+                            Simulate Enter At-Risk Zone
+                        </button>
+                        <button onclick="simulateIncident()" id="incidentButton" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">
+                            Simulate Incident
+                        </button>
+                        <button onclick="resetStatus()" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105">
+                            Reset Status
+                        </button>
+                    </div>
+                    
+                    <!-- AI Response Section -->
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 shadow-lg mt-6" id="aiResponseSection">
+                        <h3 class="text-xl font-bold mb-4 flex justify-between items-center text-white">
+                            AI Incident Assessment & Response
+                            <button onclick="generateAIResponsePlan()" id="aiResponseButton" disabled class="bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold py-1 px-3 rounded-full shadow-md transition-all duration-300 opacity-50 cursor-not-allowed">
+                                ✨ Re-Analyze
+                            </button>
+                        </h3>
+                        <div id="aiResponseContent" class="text-gray-300 space-y-4">
+                            <p>Trigger an **Incident** simulation to automatically generate a real-time, grounded safety assessment.</p>
+                        </div>
+                    </div>
+
+                    <!-- Incident Log -->
+                    <div class="bg-gray-900 p-6 rounded-xl border border-gray-700 shadow-lg">
+                        <h3 class="text-xl font-bold mb-4 text-white">Incident Log</h3>
+                        <ul id="incidentLog" class="space-y-2">
+                            <li class="text-gray-400 text-sm italic">No incidents recorded.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- --- TRAVEL HISTORY PAGE --- -->
+            <div id="historyPage" class="app-page space-y-6 hidden">
+                <h1 class="text-3xl font-extrabold text-white border-b border-gray-700 pb-4">Secure Travel History</h1>
+
+                <div class="bg-gray-900 p-8 rounded-2xl shadow-xl border border-gray-700 space-y-4">
+                    <p class="text-gray-400 text-sm">Your last 10 location updates, securely stored in Firestore and visible in real-time. This data is **private** and only accessible to you.</p>
+                    <ul id="historyList" class="space-y-2">
+                        <!-- History items will be rendered here -->
+                        <li class="text-gray-500 italic">Loading location history...</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- --- MY DIGITAL IDENTITY PAGE --- -->
+            <div id="identityPage" class="app-page space-y-6 hidden">
+                <h1 class="text-3xl font-extrabold text-white border-b border-gray-700 pb-4">My Digital Identity</h1>
+
+                <div class="bg-gray-900 p-8 rounded-2xl shadow-xl border border-gray-700 space-y-6 max-w-2xl">
+                    <p class="text-gray-400">This secure, blockchain-verified ID and e-SIM ensure rapid identification and connectivity with emergency services, even in low-signal areas.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <p class="text-gray-400 text-sm">Registered Email:</p>
+                            <p class="font-semibold text-lg" id="displayEmail">...</p>
+                        </div>
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <p class="text-gray-400 text-sm">KavachAI Digital ID Hash:</p>
+                            <p class="font-mono text-lg break-all" id="displayDigitalId">...</p>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <p class="text-gray-400 text-sm">e-SIM Status:</p>
+                            <p class="font-semibold text-lg flex items-center space-x-2">
+                                <span id="displayEsimStatus" class="text-green-500">Active</span>
+                                <svg id="esimIcon" class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            </p>
+                        </div>
+                        <div class="border-l-4 border-purple-500 pl-4">
+                            <p class="text-gray-400 text-sm">Blockchain Node:</p>
+                            <p class="font-mono text-lg">Node-73c2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- --- SETTINGS PAGE --- -->
+            <div id="settingsPage" class="app-page space-y-6 hidden">
+                <h1 class="text-3xl font-extrabold text-white border-b border-gray-700 pb-4">App Settings & Preferences</h1>
+
+                <div class="bg-gray-900 p-8 rounded-2xl shadow-xl border border-gray-700 space-y-6 max-w-2xl">
+                    <h3 class="text-xl font-bold text-white mb-4">Location and Tracking</h3>
+                    <div class="space-y-4">
+                        <!-- Location Tracking Toggle -->
+                        <label class="flex items-center justify-between cursor-pointer py-2 border-b border-gray-800">
+                            <div class="flex flex-col">
+                                <span class="text-gray-300">Live Location Tracking & History Logging</span>
+                                <span id="locationToggleSubtitle" class="text-xs text-gray-500">Currently: Active. Pausing will stop all history recording.</span>
+                            </div>
+                            <input type="checkbox" id="toggleLocationCheckbox" onchange="toggleLocationTracking(this.checked)" class="form-switch text-blue-600 h-6 w-11 rounded-full appearance-none bg-gray-600 checked:bg-blue-600 transition duration-200">
+                        </label>
+
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" checked class="form-checkbox text-blue-600 h-5 w-5 rounded">
+                            <span class="text-gray-300">Enable Proactive Geo-Fencing Alerts</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" checked class="form-checkbox text-blue-600 h-5 w-5 rounded">
+                            <span class="text-gray-300">Allow AI to auto-notify emergency contacts (during 'Incident' status)</span>
+                        </label>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-white pt-6 border-t border-gray-700">Security</h3>
+                    <button class="bg-red-700 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                        Revoke Digital ID and Deactivate e-SIM
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Firebase Imports and Script Logic -->
+    <script type="module">
+        // --- Firebase Imports ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // --- Local Simulated Data (NEW) ---
+        const localSafetyDataset = [
+            { name: "Eiffel Tower, Paris", type: "Landmark/Safe Zone", lat: 48.8584, lon: 2.2945 },
+            { name: "Chhatrapati Shivaji Terminus (CST), Mumbai", type: "High Traffic Hub/Risk Zone", lat: 18.9401, lon: 72.8347 },
+            { name: "Times Square, New York City", type: "High Traffic Hub/Risk Zone", lat: 40.7580, lon: -73.9855 },
+            { name: "Tokyo Imperial Palace", type: "Landmark/Safe Zone", lat: 35.6851, lon: 139.7528 },
+            { name: "Simulated At-Risk Border Crossing", type: "Geo-Fenced Risk Zone", lat: 34.0000, lon: -118.0000 }
+        ];
+
+        // --- Global Firebase & App State ---
+        let app, db, auth;
+        let userId = null;
+        let locationWatchId = null; // ID for Geolocation watchPosition
+        
+        setLogLevel('Debug'); // Enable Firestore logging
+
+        let appState = {
+            isAuthenticated: false,
+            isAuthReady: false,
+            isSignUpMode: false,
+            locationTrackingEnabled: true,
+            user: {
+                name: 'John Doe',
+                email: 'tourist@example.com',
+                id: '', // Blockchain Digital ID
+                esimStatus: 'Inactive',
+                latitude: 40.7580, // Default to Times Square area for initial context
+                longitude: -73.9855,
+                nearestLandmark: { name: 'Calculating...', type: 'N/A' }
+            },
+            appStatus: 'safe',
+            zone: 'safe',
+            incidentCount: 0,
+            currentPage: 'dashboard',
+            travelHistory: []
+        };
+        
+        // --- DOM Elements ---
+        const splashScreen = document.getElementById('splashScreen');
+        const authScreen = document.getElementById('authScreen');
+        const authTitle = document.getElementById('authTitle');
+        const authForm = document.getElementById('authForm');
+        const authButtonText = document.getElementById('authButtonText');
+        const toggleAuthText = document.getElementById('toggleAuthText');
+        const authStatusMessage = document.getElementById('authStatusMessage');
+        const mainApp = document.getElementById('mainApp');
+        const currentUserIdDisplay = document.getElementById('currentUserId');
+        
+        // App Pages
+        const dashboardPage = document.getElementById('dashboardPage');
+        const identityPage = document.getElementById('identityPage');
+        const settingsPage = document.getElementById('settingsPage');
+        const historyPage = document.getElementById('historyPage');
+        const pageContainers = {
+            'dashboard': dashboardPage,
+            'identity': identityPage,
+            'settings': settingsPage,
+            'history': historyPage
+        };
+        const navLinks = {
+            'dashboard': document.getElementById('nav-dashboard'),
+            'identity': document.getElementById('nav-identity'),
+            'settings': document.getElementById('nav-settings'),
+            'history': document.getElementById('nav-history')
+        };
+        const sidebar = document.getElementById('sidebar');
+
+        // Identity Display Elements
+        const displayEmail = document.getElementById('displayEmail');
+        const displayDigitalId = document.getElementById('displayDigitalId');
+
+        // Dashboard Elements
+        const statusText = document.getElementById('statusText');
+        const statusIndicator = document.getElementById('statusIndicator');
+        const userStatusCard = document.getElementById('userStatusCard');
+        const aiResponseButton = document.getElementById('aiResponseButton');
+        const aiResponseContent = document.getElementById('aiResponseContent');
+        const dashboardUserName = document.getElementById('dashboardUserName');
+        const currentLatDisplay = document.getElementById('currentLat');
+        const currentLongDisplay = document.getElementById('currentLong');
+        const trackingStatusDisplay = document.getElementById('trackingStatus');
+        const incidentLog = document.getElementById('incidentLog');
+        const nearestLandmarkDisplay = document.getElementById('nearestLandmark');
+        const landmarkTypeDisplay = document.getElementById('landmarkType');
+        
+        // Settings Elements
+        const toggleLocationCheckbox = document.getElementById('toggleLocationCheckbox');
+        const locationToggleSubtitle = document.getElementById('locationToggleSubtitle');
+        
+        // --- Utility Functions ---
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        function alertMessage(message, type = 'info') {
+             const alertDiv = document.createElement('div');
+             let bgColor = 'bg-blue-600';
+             if (type === 'error') bgColor = 'bg-red-600';
+             if (type === 'success') bgColor = 'bg-green-600';
+
+             alertDiv.className = `fixed bottom-4 left-1/2 -translate-x-1/2 ${bgColor} text-white px-6 py-3 rounded-full shadow-xl transition-all duration-300 transform translate-y-full opacity-0 z-50`;
+             alertDiv.textContent = message;
+             document.body.appendChild(alertDiv);
+             
+             setTimeout(() => {
+                 alertDiv.style.transform = 'translate(-50%, 0)';
+                 alertDiv.style.opacity = '1';
+             }, 100);
+             setTimeout(() => {
+                 alertDiv.style.transform = 'translate(-50%, 100%)';
+                 alertDiv.style.opacity = '0';
+                 setTimeout(() => alertDiv.remove(), 300);
+             }, 3000);
+        }
+
+        /**
+         * Calculates the distance between two geographical points using the Haversine formula.
+         * Returns distance in kilometers.
+         */
+        function haversineDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371; // Radius of Earth in kilometers
+            const dLat = (lat2 - lat1) * (Math.PI / 180);
+            const dLon = (lon2 - lon1) * (Math.PI / 180);
+            const a = 
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * (Math.PI / 180)) * Math.cos(lat2 * (Math.PI / 180)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return R * c; // Distance in km
+        }
+
+        /**
+         * Finds the closest landmark in the localSafetyDataset to the user's current location.
+         */
+        function getNearestLandmark(userLat, userLon) {
+            if (typeof userLat !== 'number' || typeof userLon !== 'number') {
+                return { name: 'N/A', type: 'N/A', distance: Infinity };
+            }
+
+            let nearest = { name: 'Unknown Area', type: 'General', distance: Infinity };
+
+            for (const landmark of localSafetyDataset) {
+                const distance = haversineDistance(userLat, userLon, landmark.lat, landmark.lon);
+                
+                if (distance < nearest.distance) {
+                    nearest = { 
+                        name: landmark.name, 
+                        type: landmark.type, 
+                        distance: distance
+                    };
+                }
+            }
+            return nearest;
+        }
+
+        // --- Firebase Initialization ---
+        async function initFirebase() {
+            authStatusMessage.textContent = 'Initializing services...';
+
+            const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+            const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+            if (Object.keys(firebaseConfig).length === 0) {
+                 authStatusMessage.textContent = 'Firebase config missing. Running in simulation mode.';
+                 // Still proceed to app simulation
+                 appState.user.id = localStorage.getItem('kavachAI_digitalId') || generateUUID(); 
+                 localStorage.setItem('kavachAI_digitalId', appState.user.id);
+                 appState.user.esimStatus = 'Active'; 
+                 appState.isAuthenticated = true;
+                 appState.isAuthReady = true;
+                 currentUserIdDisplay.textContent = appState.user.id;
+                 proceedToApp();
+                 manageLocationTracking(true); 
+                 return;
+            }
+
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                    authStatusMessage.textContent = 'Authenticated via Canvas token.';
+                } else {
+                    await signInAnonymously(auth);
+                    authStatusMessage.textContent = 'Signed in anonymously.';
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        appState.user.email = user.email || appState.user.email;
+                        appState.isAuthenticated = true;
+                        appState.isAuthReady = true;
+                        currentUserIdDisplay.textContent = userId;
+                        proceedToApp();
+                        manageLocationTracking(true); // Start tracking upon successful auth
+                    } else {
+                        userId = null;
+                        appState.isAuthenticated = false;
+                        appState.isAuthReady = true;
+                    }
+                });
+
+            } catch (e) {
+                console.error("Firebase initialization failed:", e);
+                authStatusMessage.textContent = 'Error during Firebase setup: ' + e.message;
+            }
+        }
+        
+        // --- Location Management Functions ---
+
+        function getLocationCollectionRef() {
+            if (!db || !userId) return null;
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+            // Private data path: /artifacts/{appId}/users/{userId}/travelHistory
+            return collection(db, 'artifacts', appId, 'users', userId, 'travelHistory');
+        }
+        
+        window.toggleLocationTracking = function(enabled) {
+            appState.locationTrackingEnabled = enabled;
+            manageLocationTracking(enabled);
+            updateSettingsUI();
+            
+            const action = enabled ? 'Resumed' : 'Paused';
+            alertMessage(`Location Tracking ${action}.`, 'info');
+        }
+
+        function manageLocationTracking(shouldStart) {
+            if (!navigator.geolocation) {
+                trackingStatusDisplay.textContent = 'Unsupported';
+                trackingStatusDisplay.className = 'font-bold text-red-500';
+                return;
+            }
+            
+            // Stop existing watch
+            if (locationWatchId !== null) {
+                navigator.geolocation.clearWatch(locationWatchId);
+                locationWatchId = null;
+            }
+
+            if (shouldStart && appState.locationTrackingEnabled) {
+                locationWatchId = navigator.geolocation.watchPosition(
+                    (position) => {
+                        const { latitude, longitude } = position.coords;
+                        appState.user.latitude = latitude;
+                        appState.user.longitude = longitude;
+                        
+                        // Update nearest landmark based on new location
+                        appState.user.nearestLandmark = getNearestLandmark(latitude, longitude);
+
+                        updateUI();
+                        logLocationUpdate(latitude, longitude);
+                    },
+                    (error) => { 
+                        let errorMessage;
+                        switch (error.code) {
+                            case error.PERMISSION_DENIED:
+                                errorMessage = "Permission Denied. Enable location services in your browser/device settings.";
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                errorMessage = "Location Unavailable. Check your network or GPS signal.";
+                                break;
+                            case error.TIMEOUT:
+                                errorMessage = "Location Request Timed Out.";
+                                break;
+                            default:
+                                errorMessage = `Unknown Geolocation Error (Code: ${error.code})`;
+                        }
+                        
+                        console.error("Geolocation error details:", errorMessage, error);
+                        trackingStatusDisplay.textContent = 'Error';
+                        trackingStatusDisplay.title = errorMessage; 
+                        trackingStatusDisplay.className = 'font-bold text-red-500';
+                        appState.locationTrackingEnabled = false; 
+                        updateSettingsUI();
+                        alertMessage(`Location Tracking Error: ${errorMessage}`, 'error');
+                    },
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                );
+                
+                trackingStatusDisplay.textContent = 'Active';
+                trackingStatusDisplay.className = 'font-bold text-green-500';
+            } else {
+                trackingStatusDisplay.textContent = 'Paused';
+                trackingStatusDisplay.className = 'font-bold text-yellow-500';
+                // Reset location display when paused
+                appState.user.latitude = 'N/A';
+                appState.user.longitude = 'N/A';
+                appState.user.nearestLandmark = { name: 'Tracking Paused', type: 'N/A' };
+                updateUI();
+            }
+        }
+
+        async function logLocationUpdate(latitude, longitude) {
+            const ref = getLocationCollectionRef();
+            if (!ref) return;
+            try {
+                await addDoc(ref, {
+                    latitude: latitude,
+                    longitude: longitude,
+                    timestamp: Date.now()
+                });
+                console.log("Location logged.");
+            } catch (e) {
+                console.error("Error logging location: ", e);
+            }
+        }
+
+        // --- Travel History (Firestore Read) ---
+        function loadTravelHistory() {
+            if (!db || !userId) return;
+
+            const q = query(
+                getLocationCollectionRef(), 
+                orderBy('timestamp', 'desc'), 
+                limit(10) // Display last 10
+            );
+            
+            // Set up real-time listener
+            onSnapshot(q, (snapshot) => {
+                appState.travelHistory = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderTravelHistory();
+            }, (error) => {
+                console.error("Error fetching history: ", error);
+            });
+        }
+
+        function renderTravelHistory() {
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = '';
+            if (appState.travelHistory.length === 0) {
+                historyList.innerHTML = '<p class="text-gray-500 italic">No location history logged yet. Your device may need to move for new coordinates, or tracking may be paused in Settings.</p>';
+                return;
+            }
+
+            appState.travelHistory.forEach(item => {
+                const date = new Date(item.timestamp);
+                const li = document.createElement('li');
+                li.className = 'bg-gray-800 p-3 rounded-lg flex justify-between items-center border border-gray-700 hover:bg-gray-700 transition-colors';
+                li.innerHTML = `
+                    <div>
+                        <span class="font-mono text-sm text-blue-400">Lat: ${item.latitude.toFixed(6)}, Long: ${item.longitude.toFixed(6)}</span>
+                    </div>
+                    <span class="text-xs text-gray-400">${date.toLocaleDateString()} ${date.toLocaleTimeString()}</span>
+                `;
+                historyList.appendChild(li);
+            });
+        }
+
+        // --- Page Navigation and View Management ---
+        window.toggleSidebar = function(open) {
+            if (open) {
+                sidebar.classList.add('open');
+            } else {
+                sidebar.classList.remove('open');
+            }
+        }
+
+        window.navigateTo = function(page, event) {
+            if (event) event.preventDefault();
+            if (!appState.isAuthenticated) return;
+
+            // Hide all pages
+            Object.values(pageContainers).forEach(container => container.classList.add('hidden'));
+            
+            // Show the target page
+            const targetPage = pageContainers[page];
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                appState.currentPage = page;
+            }
+
+            // Update active link styling
+            Object.keys(navLinks).forEach(key => {
+                const link = navLinks[key];
+                if (key === page) {
+                    link.classList.add('bg-blue-600', 'text-white');
+                    link.classList.remove('hover:bg-gray-800', 'text-gray-300');
+                } else {
+                    link.classList.remove('bg-blue-600', 'text-white');
+                    link.classList.add('hover:bg-gray-800', 'text-gray-300');
+                }
+            });
+            
+            // Close sidebar on mobile after navigation
+            if (window.innerWidth <= 768) {
+                toggleSidebar(false);
+            }
+
+            // Load specific data for pages
+            if (page === 'identity') { updateIdentityPage(); }
+            if (page === 'history') { loadTravelHistory(); }
+            if (page === 'settings') { updateSettingsUI(); }
+        }
+
+        // --- Authentication Functions ---
+        window.toggleAuthMode = function(event) {
+            event.preventDefault();
+            appState.isSignUpMode = !appState.isSignUpMode;
+            authTitle.textContent = appState.isSignUpMode ? 'Sign Up for KavachAI' : 'Login to KavachAI';
+            authButtonText.textContent = appState.isSignUpMode ? 'Sign Up' : 'Login';
+            toggleAuthText.innerHTML = appState.isSignUpMode ? 
+                'Already have an account? <a href="#" onclick="toggleAuthMode(event)" class="text-blue-500 hover:text-blue-400">Login</a>' :
+                'Don\'t have an account? <a href="#" onclick="toggleAuthMode(event)" class="text-blue-500 hover:text-blue-400">Sign Up</a>';
+        }
+
+        window.simulateGoogleAuth = function(event) {
+            event.preventDefault();
+            document.getElementById('email').value = 'google.user@example.com';
+            document.getElementById('password').value = 'simulated_password';
+            authForm.dispatchEvent(new Event('submit'));
+        }
+
+        authForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+
+            appState.user.email = email;
+            appState.user.id = localStorage.getItem('kavachAI_digitalId') || generateUUID(); 
+            localStorage.setItem('kavachAI_digitalId', appState.user.id);
+            appState.user.esimStatus = 'Active'; 
+            
+            if (appState.isAuthReady && userId) {
+                proceedToApp();
+                alertMessage('Login successful and services started!', 'success');
+            } else {
+                authStatusMessage.textContent = 'Please wait for services to initialize...';
+            }
+        });
+
+        function proceedToApp() {
+            splashScreen.style.opacity = '0';
+            setTimeout(() => {
+                splashScreen.classList.add('hidden');
+                mainApp.classList.remove('hidden');
+                mainApp.style.opacity = '1';
+                updateUI(); // Update dashboard with logged-in state
+                updateSettingsUI(); // Ensure settings UI is synced
+                navigateTo('dashboard'); // Start on dashboard page
+            }, 500);
+        }
+
+        window.logout = function() {
+            if (auth) auth.signOut().then(() => console.log('User signed out.'));
+
+            // Stop location tracking
+            manageLocationTracking(false);
+            appState.locationTrackingEnabled = true; // Reset state for next login
+            
+            // Clear local state
+            appState.isAuthenticated = false;
+            appState.appStatus = 'safe';
+            appState.travelHistory = [];
+            
+            // Reset content
+            aiResponseContent.innerHTML = '<p>Trigger an **Incident** simulation to automatically generate a real-time, grounded safety assessment.</p>';
+            incidentLog.innerHTML = '<li class="text-gray-400 text-sm italic">No incidents recorded.</li>';
+
+            mainApp.style.opacity = '0';
+            setTimeout(() => {
+                mainApp.classList.add('hidden');
+                splashScreen.classList.remove('hidden');
+                splashScreen.style.opacity = '1';
+                alertMessage('You have been logged out.', 'info');
+            }, 500);
+        }
+        
+        // --- UI Updaters ---
+
+        function updateIdentityPage() {
+            displayEmail.textContent = appState.user.email;
+            displayDigitalId.textContent = appState.user.id;
+        }
+
+        function updateSettingsUI() {
+             // Sync the checkbox state with appState
+             toggleLocationCheckbox.checked = appState.locationTrackingEnabled;
+             
+             // Update the subtitle text
+             if (appState.locationTrackingEnabled) {
+                 locationToggleSubtitle.innerHTML = 'Currently: <span class="text-green-400">Active</span>. Location history is being logged.';
+             } else {
+                 locationToggleSubtitle.innerHTML = 'Currently: <span class="text-yellow-400">Paused</span>. No location history is being logged.';
+             }
+        }
+
+        // Function to update the UI based on appState
+        function updateUI() {
+            if (!appState.isAuthenticated) return;
+
+            // Update status card styling
+            statusText.textContent = appState.appStatus.charAt(0).toUpperCase() + appState.appStatus.slice(1);
+            if (appState.appStatus === 'safe') {
+                statusIndicator.className = 'w-4 h-4 rounded-full bg-green-500 animate-pulse';
+                statusText.className = 'text-lg font-semibold text-green-400';
+                userStatusCard.className = 'bg-gray-900 p-6 rounded-xl border border-gray-700 shadow-lg transition-all duration-300 transform hover:scale-105';
+            } else if (appState.appStatus === 'at-risk') {
+                statusIndicator.className = 'w-4 h-4 rounded-full bg-yellow-500 animate-pulse';
+                statusText.className = 'text-lg font-semibold text-yellow-400';
+                userStatusCard.className = 'bg-yellow-800 p-6 rounded-xl border border-yellow-700 shadow-lg transition-all duration-300 transform scale-105';
+            } else if (appState.appStatus === 'incident') {
+                statusIndicator.className = 'w-4 h-4 rounded-full bg-red-500 animate-pulse';
+                statusText.className = 'text-lg font-semibold text-red-400';
+                userStatusCard.className = 'bg-red-800 p-6 rounded-xl border border-red-700 shadow-lg transition-all duration-300 transform scale-105';
+            }
+
+            // Update user location display based on tracking status
+            if (appState.locationTrackingEnabled && typeof appState.user.latitude === 'number') {
+                currentLatDisplay.textContent = appState.user.latitude.toFixed(6);
+                currentLongDisplay.textContent = appState.user.longitude.toFixed(6);
+                
+                // Update Nearest Landmark Display
+                nearestLandmarkDisplay.textContent = `${appState.user.nearestLandmark.name} (${appState.user.nearestLandmark.distance.toFixed(2)} km)`;
+                landmarkTypeDisplay.textContent = appState.user.nearestLandmark.type;
+            } else {
+                currentLatDisplay.textContent = '---';
+                currentLongDisplay.textContent = '---';
+                nearestLandmarkDisplay.textContent = appState.user.nearestLandmark.name;
+                landmarkTypeDisplay.textContent = appState.user.nearestLandmark.type;
+            }
+            
+            // The trackingStatusDisplay is managed by manageLocationTracking for active/paused status
+            
+            // Update Digital ID display on dashboard
+            const displayId = appState.user.id ? (appState.user.id.substring(0, 6) + '...' + appState.user.id.substring(appState.user.id.length - 4)) : 'N/A';
+            document.getElementById('digitalId').textContent = displayId;
+            dashboardUserName.textContent = appState.user.name;
+
+            // Enable/Disable AI Response button
+            if (appState.appStatus === 'incident') {
+                aiResponseButton.disabled = false;
+                aiResponseButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                aiResponseButton.disabled = true;
+                aiResponseButton.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // Simulates entering a geo-fenced zone
+        window.simulateGeoFence = function(zone) {
+            if (!appState.isAuthenticated) { alertMessage('Please log in first.', 'error'); return; }
+            appState.zone = zone;
+            if (appState.zone === 'at-risk' && appState.appStatus === 'safe') {
+                appState.appStatus = 'at-risk';
+                addToLog('AI Alert: User has entered a high-risk geo-fenced zone.');
+            }
+            updateUI();
+        }
+
+        // Simulates an incident report and triggers AI analysis
+        window.simulateIncident = function() {
+            if (!appState.isAuthenticated) { alertMessage('Please log in first.', 'error'); return; }
+            appState.appStatus = 'incident';
+            appState.incidentCount++;
+            addToLog(`Incident Reported: Emergency services have been notified. (Incident #${appState.incidentCount})`);
+            updateUI();
+            
+            // Automatically generate AI response upon incident
+            generateAIResponsePlan();
+        }
+
+        // Resets the application status
+        window.resetStatus = function() {
+            if (!appState.isAuthenticated) { alertMessage('Please log in first.', 'error'); return; }
+            appState.appStatus = 'safe';
+            appState.zone = 'safe';
+            appState.incidentCount = 0;
+            aiResponseContent.innerHTML = '<p>Trigger an **Incident** simulation to automatically generate a real-time, grounded safety assessment.</p>';
+            incidentLog.innerHTML = '<li class="text-gray-400 text-sm italic">No incidents recorded.</li>';
+            updateUI();
+            alertMessage('Status has been reset to "Safe."');
+        }
+
+        // Helper function to add a message to the incident log
+        function addToLog(message) {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            const li = document.createElement('li');
+            li.className = 'text-white font-medium';
+            li.innerHTML = `<span class="text-gray-500 text-xs">[${timeString}]</span> ${message}`;
+            
+            if (incidentLog.querySelector('li.italic')) {
+                incidentLog.innerHTML = '';
+            }
+            
+            incidentLog.prepend(li);
+        }
+
+        // --- Gemini API Logic ---
+        const apiKey = ""; 
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+        async function fetchWithRetry(url, options, retries = 3) {
+            const DELAY_MS = 1000;
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) {
+                        return response;
+                    } else if (response.status === 429 && i < retries - 1) {
+                        await new Promise(resolve => setTimeout(resolve, DELAY_MS * (2 ** i)));
+                        continue;
+                    } else {
+                        throw new Error(`API failed with status ${response.status}`);
+                    }
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                    await new Promise(resolve => setTimeout(resolve, DELAY_MS * (2 ** i)));
+                }
+            }
+        }
+        
+        window.generateAIResponsePlan = async function() {
+            if (appState.appStatus !== 'incident') {
+                alertMessage("An incident must be active to generate a response plan.");
+                return;
+            }
+            
+            const landmarkContext = appState.user.nearestLandmark.name !== 'Tracking Paused' ? 
+                                    `The user's closest known location is ${appState.user.nearestLandmark.name}, which is categorized as a ${appState.user.nearestLandmark.type}.` :
+                                    "Location tracking is paused, providing general advice.";
+
+
+            aiResponseButton.disabled = true;
+            aiResponseContent.innerHTML = '<div class="flex flex-col items-center justify-center space-y-2 py-4"><div class="animate-spin rounded-full h-6 w-6 border-b-2 border-purple-400"></div><span class="text-purple-400">AI Safety System Analyzing Incident...</span></div>';
+            
+            const incidentType = 'general safety issue (e.g., lost passport, theft, medical emergency)'; 
+            
+            const systemPrompt = "You are a dedicated Tourist Safety Analyst for the KavachAI platform. Your sole task is to provide immediate, actionable, and grounded safety advice to a tourist who has reported an incident. The response must be highly concise, empathetic, and delivered as a structured, bulleted list detailing the three most critical, immediate next steps. Do not include any introductory or concluding sentences outside of the bullet points.";
+
+            const userQuery = `A traveler using the KavachAI platform has reported a ${incidentType}. 
+${landmarkContext}
+Using real-time, grounded search data, generate:
+1. The three most critical, immediate safety steps they should take, relevant to the location context provided.
+2. The primary universal emergency contact number for a major international travel hub (e.g., London, Delhi, or New York) and the name of the general authority (e.g., local police, nearest consulate) they should contact.
+Do not mention the tourist's name or ID. Focus purely on general safety procedures.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    let sourcesHtml = '';
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        const sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({ uri: attribution.web?.uri, title: attribution.web?.title }))
+                            .filter(source => source.uri && source.title).slice(0, 3);
+
+                        if (sources.length > 0) {
+                            sourcesHtml = '<div class="mt-4 pt-4 border-t border-gray-700 space-y-2"><p class="font-semibold text-sm text-purple-300">Grounding Sources:</p><ul class="list-disc list-inside text-xs text-gray-400">';
+                            sources.forEach(source => { sourcesHtml += `<li><a href="${source.uri}" target="_blank" class="hover:text-purple-400 truncate">${source.title}</a></li>`; });
+                            sourcesHtml += '</ul></div>';
+                        }
+                    }
+
+                    aiResponseContent.innerHTML = `<div class="p-4 bg-gray-700 rounded-lg shadow-inner whitespace-pre-wrap">${text}</div>${sourcesHtml}`;
+                    addToLog('AI Response Generated: Emergency action plan created.');
+                } else {
+                    aiResponseContent.innerHTML = '<p class="text-red-400">Error: Could not retrieve AI safety assessment. Check console for details.</p>';
+                }
+            } catch (error) {
+                aiResponseContent.innerHTML = '<p class="text-red-400">Error: Failed to connect to AI system.</p>';
+            } finally {
+                aiResponseButton.disabled = false;
+                updateUI();
+            }
+        }
+        
+        // --- Initialize App on Load ---
+        initFirebase();
+        
+    </script>
+</body>
+</html>
